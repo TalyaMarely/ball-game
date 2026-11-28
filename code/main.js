@@ -3,7 +3,7 @@ var gTimeout
 var gInterval
 var gHistory = []
 var gFuture = []
-
+var gMoves = 0
 
 saveState()
 function onBallClick(elBall, maxDiameter) {
@@ -140,6 +140,8 @@ function restoreState(state) {
 function saveState() {
     gHistory.push(getState())
     gFuture = []
+    gMoves++
+    document.querySelector('#moves').innerText = gMoves
 }
 updateButtons()
 
