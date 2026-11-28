@@ -1,4 +1,7 @@
 
+var gTimeout
+var gInterval
+
 
 function onBallClick(elBall, maxDiameter) {
     var diameter = Number(elBall.innerText)
@@ -66,4 +69,16 @@ function resetGame() {
     }
 
     document.body.style.backgroundColor = ''
+}
+
+function startAutoPlay() {
+    gTimeout = setTimeout(function () {
+        gInterval = setInterval(function () {
+            var balls = document.querySelectorAll('.ball')
+
+            for (var i = 0; i < 4; i++) {
+                balls[i].click()
+            }
+        }, 2000)
+    }, 2000)
 }
