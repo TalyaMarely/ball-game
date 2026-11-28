@@ -141,6 +141,7 @@ function saveState() {
     gHistory.push(getState())
     gFuture = []
 }
+updateButtons()
 
 function undo() {
     if (!gHistory.length) return
@@ -148,10 +149,18 @@ function undo() {
     gFuture.push(getState())
     restoreState(gHistory.pop())
 }
+updateButtons()
 
 function redo() {
     if (!gFuture.length) return
 
     gHistory.push(getState())
     restoreState(gFuture.pop())
+}
+updateButtons()
+
+
+function updateButtons() {
+    document.querySelector('#undo').disabled = !gHistory.length
+    document.querySelector('#redo').disabled = !gFuture.length
 }
