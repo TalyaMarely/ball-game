@@ -19,3 +19,7 @@ h1 {
     font-weight: bold;
     transition: 1s;
 }
+
+.ball2 {
+    background-color: mediumpurple;
+}
