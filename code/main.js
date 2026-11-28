@@ -1,8 +1,11 @@
 
 var gTimeout
 var gInterval
+var gHistory = []
+var gFuture = []
 
 
+saveState()
 function onBallClick(elBall, maxDiameter) {
     var diameter = Number(elBall.innerText)
 
@@ -18,6 +21,7 @@ function onBallClick(elBall, maxDiameter) {
     elBall.style.backgroundColor = getRandomColor()
 }
 
+saveState()
 function swapBalls() {
     var balls = document.querySelectorAll('.ball')
     var ball1 = balls[0]
@@ -40,6 +44,7 @@ function swapBalls() {
     ball2.style.backgroundColor = color1
 }
 
+saveState()
 function shrinkBalls() {
     var balls = document.querySelectorAll('.ball')
 
@@ -55,9 +60,12 @@ function shrinkBalls() {
     }
 }
 
+saveState()
 function changeBackground() {
     document.body.style.backgroundColor = getRandomColor()
 }
+
+saveState()
 function resetGame() {
     var balls = document.querySelectorAll('.ball')
 
@@ -96,4 +104,54 @@ function startAutoPlay() {
 function stopAutoPlay() {
     clearTimeout(gTimeout)
     clearInterval(gInterval)
+}
+
+function getState() {
+    var balls = document.querySelectorAll('.ball')
+
+    return {
+        balls: [
+            {
+                size: balls[0].innerText,
+                color: balls[0].style.backgroundColor
+            },
+            {
+                size: balls[1].innerText,
+                color: balls[1].style.backgroundColor
+            }
+        ],
+        background: document.body.style.backgroundColor
+    }
+}
+
+function restoreState(state) {
+    var balls = document.querySelectorAll('.ball')
+
+    for (var i = 0; i < 2; i++) {
+        balls[i].innerText = state.balls[i].size
+        balls[i].style.width = state.balls[i].size + 'px'
+        balls[i].style.height = state.balls[i].size + 'px'
+        balls[i].style.backgroundColor = state.balls[i].color
+    }
+
+    document.body.style.backgroundColor = state.background
+}
+
+function saveState() {
+    gHistory.push(getState())
+    gFuture = []
+}
+
+function undo() {
+    if (!gHistory.length) return
+
+    gFuture.push(getState())
+    restoreState(gHistory.pop())
+}
+
+function redo() {
+    if (!gFuture.length) return
+
+    gHistory.push(getState())
+    restoreState(gFuture.pop())
 }
