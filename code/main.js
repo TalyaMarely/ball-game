@@ -55,3 +55,15 @@ function shrinkBalls() {
 function changeBackground() {
     document.body.style.backgroundColor = getRandomColor()
 }
+function resetGame() {
+    var balls = document.querySelectorAll('.ball')
+
+    for (var i = 0; i < 2; i++) {
+        balls[i].style.width = '100px'
+        balls[i].style.height = '100px'
+        balls[i].innerText = 100
+        balls[i].style.backgroundColor = ''
+    }
+
+    document.body.style.backgroundColor = ''
+}
