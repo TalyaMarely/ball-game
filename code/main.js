@@ -51,3 +51,7 @@ function shrinkBalls() {
         balls[i].innerText = diameter
     }
 }
+
+function changeBackground() {
+    document.body.style.backgroundColor = getRandomColor()
+}
