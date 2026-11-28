@@ -4,9 +4,12 @@ var gInterval
 var gHistory = []
 var gFuture = []
 var gMoves = 0
+var gSeconds = 0
+var gTimer
 
-saveState()
 function onBallClick(elBall, maxDiameter) {
+    saveState()
+
     var diameter = Number(elBall.innerText)
 
     diameter += getRandomInt(20, 60)
@@ -21,8 +24,9 @@ function onBallClick(elBall, maxDiameter) {
     elBall.style.backgroundColor = getRandomColor()
 }
 
-saveState()
 function swapBalls() {
+    saveState()
+
     var balls = document.querySelectorAll('.ball')
     var ball1 = balls[0]
     var ball2 = balls[1]
@@ -30,8 +34,8 @@ function swapBalls() {
     var size1 = ball1.innerText
     var size2 = ball2.innerText
 
-    var color1 = getComputedStyle(ball1).backgroundColor
-    var color2 = getComputedStyle(ball2).backgroundColor
+    var color1 = ball1.style.backgroundColor || getComputedStyle(ball1).backgroundColor
+    var color2 = ball2.style.backgroundColor || getComputedStyle(ball2).backgroundColor
 
     ball1.style.width = size2 + 'px'
     ball1.style.height = size2 + 'px'
@@ -44,8 +48,9 @@ function swapBalls() {
     ball2.style.backgroundColor = color1
 }
 
-saveState()
 function shrinkBalls() {
+    saveState()
+
     var balls = document.querySelectorAll('.ball')
 
     for (var i = 0; i < 2; i++) {
@@ -60,13 +65,16 @@ function shrinkBalls() {
     }
 }
 
-saveState()
 function changeBackground() {
+    saveState()
+
     document.body.style.backgroundColor = getRandomColor()
 }
 
-saveState()
 function resetGame() {
+    saveState()
+    stopAutoPlay()
+
     var balls = document.querySelectorAll('.ball')
 
     for (var i = 0; i < 2; i++) {
@@ -142,27 +150,36 @@ function saveState() {
     gFuture = []
     gMoves++
     document.querySelector('#moves').innerText = gMoves
+    updateButtons()
+    startTimer()
 }
-updateButtons()
 
 function undo() {
     if (!gHistory.length) return
 
     gFuture.push(getState())
     restoreState(gHistory.pop())
+    updateButtons()
 }
-updateButtons()
 
 function redo() {
     if (!gFuture.length) return
 
     gHistory.push(getState())
     restoreState(gFuture.pop())
+    updateButtons()
 }
-updateButtons()
-
 
 function updateButtons() {
     document.querySelector('#undo').disabled = !gHistory.length
     document.querySelector('#redo').disabled = !gFuture.length
+}
+
+function startTimer() {
+    if (gTimer) return
+
+    gTimer = setInterval(function () {
+        gSeconds++
+        document.querySelector('#timer').innerText = gSeconds
+    }, 1000)
 }
