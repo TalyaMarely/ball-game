@@ -14,3 +14,25 @@ function onBallClick(elBall, maxDiameter) {
     elBall.innerText = diameter
     elBall.style.backgroundColor = getRandomColor()
 }
+
+function swapBalls() {
+    var balls = document.querySelectorAll('.ball')
+    var ball1 = balls[0]
+    var ball2 = balls[1]
+
+    var size1 = ball1.innerText
+    var size2 = ball2.innerText
+
+    var color1 = getComputedStyle(ball1).backgroundColor
+    var color2 = getComputedStyle(ball2).backgroundColor
+
+    ball1.style.width = size2 + 'px'
+    ball1.style.height = size2 + 'px'
+    ball1.innerText = size2
+    ball1.style.backgroundColor = color2
+
+    ball2.style.width = size1 + 'px'
+    ball2.style.height = size1 + 'px'
+    ball2.innerText = size1
+    ball2.style.backgroundColor = color1
+}
