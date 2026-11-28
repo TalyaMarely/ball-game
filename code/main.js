@@ -4,7 +4,7 @@ function onBallClick() {
     const elBall = document.querySelector('.ball')
     var diameter = Number(elBall.innerText)
 
-    diameter += 50
+    diameter += getRandomInt(20, 60)
 
     if (diameter > 400) {
         diameter = 100
