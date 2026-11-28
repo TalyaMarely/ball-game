@@ -72,6 +72,10 @@ function resetGame() {
 }
 
 function startAutoPlay() {
+    stopAutoPlay()
+
+    var cycles = 0
+
     gTimeout = setTimeout(function () {
         gInterval = setInterval(function () {
             var balls = document.querySelectorAll('.ball')
@@ -79,6 +83,17 @@ function startAutoPlay() {
             for (var i = 0; i < 4; i++) {
                 balls[i].click()
             }
+
+            cycles++
+
+            if (cycles === 10) {
+                stopAutoPlay()
+            }
         }, 2000)
     }, 2000)
+}
+
+function stopAutoPlay() {
+    clearTimeout(gTimeout)
+    clearInterval(gInterval)
 }
