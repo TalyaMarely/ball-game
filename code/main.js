@@ -36,3 +36,18 @@ function swapBalls() {
     ball2.innerText = size1
     ball2.style.backgroundColor = color1
 }
+
+function shrinkBalls() {
+    var balls = document.querySelectorAll('.ball')
+
+    for (var i = 0; i < 2; i++) {
+        var diameter = Number(balls[i].innerText)
+
+        diameter -= getRandomInt(20, 60)
+        diameter = Math.max(100, diameter)
+
+        balls[i].style.width = diameter + 'px'
+        balls[i].style.height = diameter + 'px'
+        balls[i].innerText = diameter
+    }
+}
